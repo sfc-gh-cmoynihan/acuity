@@ -1,0 +1,67 @@
+roles:
+  - app_user:
+      comment: "Read-only access to Agent Fleet views, glossary, and search"
+  - app_admin:
+      comment: "Full access to all Agent Fleet data, functions, and analytics"
+
+shared_content:
+  databases:
+    - AGENT_FLEET_DB:
+        schemas:
+          - LOGIC_SCHEMA:
+              roles: [app_user, app_admin]
+
+              functions:
+                - LOOKUP_GLOSSARY(VARCHAR):
+                    roles: [app_user, app_admin]
+                - CALCULATE_WORKFLOW_ROI(FLOAT, FLOAT, FLOAT):
+                    roles: [app_user, app_admin]
+                - GET_AGENT_INFO(VARCHAR):
+                    roles: [app_user, app_admin]
+
+          - DATA_SCHEMA:
+              roles: [app_user, app_admin]
+
+              tables:
+                - AI_AGENTS:
+                    roles: [app_admin]
+                - WORKFLOWS:
+                    roles: [app_admin]
+                - PERFORMANCE_METRICS:
+                    roles: [app_admin]
+                - CLIENT_ENGAGEMENTS:
+                    roles: [app_admin]
+                - BUSINESS_GLOSSARY:
+                    roles: [app_admin]
+                - DOMAIN_KNOWLEDGE_BASE:
+                    roles: [app_admin]
+
+              views:
+                - V_AI_AGENTS:
+                    roles: [app_user, app_admin]
+                - V_WORKFLOWS:
+                    roles: [app_user, app_admin]
+                - V_PERFORMANCE_METRICS:
+                    roles: [app_user, app_admin]
+                - V_CLIENT_ENGAGEMENTS:
+                    roles: [app_user, app_admin]
+                - V_BUSINESS_GLOSSARY:
+                    roles: [app_user, app_admin]
+                - V_DOMAIN_KNOWLEDGE:
+                    roles: [app_user, app_admin]
+
+              semantic_views:
+                - AGENT_FLEET_SEMANTIC_VIEW:
+                    roles: [app_user, app_admin]
+
+              cortex_search_services:
+                - AGENT_FLEET_SEARCH:
+                    roles: [app_user, app_admin]
+
+application_content:
+  notebooks:
+    - agent_fleet_quickstart:
+        main_file: AGENT_FLEET_QUICKSTART.ipynb
+        comment: "Quickstart notebook for exploring Agent Fleet data product"
+        runtime_environment_version: stable
+        roles: [app_user, app_admin]
