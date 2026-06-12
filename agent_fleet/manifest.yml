@@ -1,0 +1,65 @@
+roles:
+  - app_user:
+      comment: "Read-only access to financial data and analytics"
+  - app_admin:
+      comment: "Full access to all shared objects"
+
+shared_content:
+  databases:
+    - AGENT_FLEET_DB:
+        schemas:
+          - DATA_SCHEMA:
+              roles: [app_user, app_admin]
+
+              tables:
+                - PITCHBOOK_FUND_PERFORMANCE:
+                    roles: [app_user, app_admin]
+                - PITCHBOOK_DEALS:
+                    roles: [app_user, app_admin]
+                - CAPIQ_COMPANY_FINANCIALS:
+                    roles: [app_user, app_admin]
+                - CAPIQ_CREDIT_RATINGS:
+                    roles: [app_user, app_admin]
+                - FINSERV_KNOWLEDGE_BASE:
+                    roles: [app_user, app_admin]
+
+              views:
+                - V_CAPIQ_FINANCIALS:
+                    roles: [app_user, app_admin]
+                - V_PITCHBOOK_DEALS:
+                    roles: [app_user, app_admin]
+
+              semantic_views:
+                - FINSERV_SEMANTIC_VIEW:
+                    roles: [app_user, app_admin]
+
+              cortex_search_services:
+                - FINSERV_SEARCH:
+                    roles: [app_user, app_admin]
+
+          - LOGIC_SCHEMA:
+              roles: [app_user, app_admin]
+
+              functions:
+                - TOTAL_DEAL_VALUE_BY_SECTOR(VARCHAR):
+                    roles: [app_user, app_admin]
+                - MAX_FUND_IRR_BY_STRATEGY(VARCHAR):
+                    roles: [app_user, app_admin]
+
+application_content:
+  notebooks:
+    - quickstart:
+        main_file: QUICKSTART.ipynb
+        comment: "4-cell quickstart: PitchBook deals, fund IRR, Capital IQ financials, credit ratings"
+        runtime_environment_version: stable
+        roles: [app_user, app_admin]
+    - full_quickstart:
+        main_file: AGENT_FLEET_QUICKSTART.ipynb
+        comment: "Full quickstart guide covering all datasets, views, search, and functions"
+        runtime_environment_version: stable
+        roles: [app_user, app_admin]
+    - sample_sql:
+        main_file: AGENT_FLEET_SAMPLE_SQL.ipynb
+        comment: "Sample SQL queries for Capital IQ, PitchBook, and EDGAR data"
+        runtime_environment_version: stable
+        roles: [app_user, app_admin]
